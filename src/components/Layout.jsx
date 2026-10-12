@@ -26,7 +26,7 @@ const navSections = [
     label: 'Overview',
     items: [
       { to: '/', icon: faTableColumns, label: 'Dashboard' },
-      { to: '/profile', icon: faIdCard, label: 'My Profile' },
+     
     ],
   },
   {
@@ -34,8 +34,8 @@ const navSections = [
     items: [
       { to: '/attendance', icon: faClock, label: 'Attendance' },
       { to: '/leave', icon: faCalendarDays, label: 'MyLeave' },
-      { to: '/allowance', icon: faMoneyBillWave, label: 'Allowance' },
       { to: '/claims', icon: faReceipt, label: 'MyClaims' },
+      { to: '/allowance', icon: faMoneyBillWave, label: 'Allowance' },
       { to: '/performance', icon: faStar, label: 'Performance' },
       { to: '/quiz', icon: faClipboardQuestion, label: 'Quiz Assessment' },
     ],

@@ -1074,6 +1074,9 @@ export default function Offboarding({ persona }) {
                 </button>
               )
             })}
+            <SecondaryButton disabled={!allDone}>
+                {allDone ? 'Download Letter' : 'Awaiting clearance'}
+              </SecondaryButton>
           </div>
         </Card>
 
@@ -1102,10 +1105,9 @@ export default function Offboarding({ persona }) {
                 { label: 'Completion Letter issued', state: 'pending' },
               ]} />
 
-              <SecondaryButton disabled={!allDone}>
-                {allDone ? 'Download Letter' : 'Awaiting clearance'}
-              </SecondaryButton>
+              
             </div>
+            
           </Card>
 
           <div className="ob-help-card">

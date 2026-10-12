@@ -1827,6 +1827,7 @@ th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spa
 }
 
 .ob-progress-card {
+  width: 159%;
   padding: 18px 20px;
   border: 1px solid var(--ob-line);
   border-radius: 16px;
@@ -1840,6 +1841,7 @@ th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spa
   justify-content: space-between;
   gap: 18px;
   margin-bottom: 12px;
+
 }
 
 .ob-progress-top > div {
