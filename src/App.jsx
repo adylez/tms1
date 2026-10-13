@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
 import Dashboard from './pages/Dashboard'
+import ActivityLog from './pages/ActivityLog'
 import Profile from './pages/Profile'
 import Attendance from './pages/Attendance'
 import Leave from './pages/Leave'
@@ -23,6 +24,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout personaKey={personaKey} setPersonaKey={setPersonaKey} persona={persona} />}>
         <Route index element={<Dashboard persona={persona} />} />
+        <Route path="activity" element={<ActivityLog persona={persona} />} />
         <Route path="profile" element={<Profile persona={persona} />} />
         <Route path="attendance" element={<Attendance persona={persona} />} />
         <Route path="leave" element={<Leave persona={persona} />} />

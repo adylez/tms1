@@ -881,41 +881,10 @@ export default function Offboarding({ persona }) {
                     </div>
                   </FormSection>
 
-                  <FormSection
-                    number="02"
-                    title="Reason for leaving"
-                    description="Select all factors that contributed to your decision."
-                  >
-                    <div className="ob-choice-grid">
-                      {SURVEY_REASONS.map((reason, i) => (
-                        <ChecklistItem
-                          key={reason}
-                          checked={formData.surveyReasons[i]}
-                          onChange={e => updateBooleanList('surveyReasons', i, e.target.checked)}
-                          compact
-                        >
-                          {reason}
-                        </ChecklistItem>
-                      ))}
-                      <ChecklistItem
-                        checked={formData.surveyReasons[11]}
-                        onChange={e => updateBooleanList('surveyReasons', 11, e.target.checked)}
-                        compact
-                      >
-                        Others
-                      </ChecklistItem>
-                    </div>
-                    {formData.surveyReasons[11] && (
-                      <div className="ob-other-field">
-                        <Field label="Please specify">
-                          <TextInput value={formData.surveyReasonsOther} onChange={e => handleInputChange('surveyReasonsOther', e.target.value)} placeholder="Tell us the other reason" />
-                        </Field>
-                      </div>
-                    )}
-                  </FormSection>
+                 
 
                   <FormSection
-                    number="03"
+                    number="02"
                     title="Your job"
                     description="Rate each statement from Poor (1) to Excellent (4)."
                   >
@@ -923,7 +892,7 @@ export default function Offboarding({ persona }) {
                   </FormSection>
 
                   <FormSection
-                    number="04"
+                    number="03"
                     title="Direct supervisory authority"
                     description="Rate your experience with your direct supervisor."
                   >
@@ -931,7 +900,7 @@ export default function Offboarding({ persona }) {
                   </FormSection>
 
                   <FormSection
-                    number="05"
+                    number="04"
                     title="Compensation and benefits"
                     description="Rate the items that were applicable to you."
                   >
