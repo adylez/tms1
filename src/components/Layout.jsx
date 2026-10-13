@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef,  useState } from 'react'
 
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 
@@ -19,6 +19,9 @@ import {
   faArrowRightFromBracket,
   faFileLines,
   faChevronDown,
+  faUser, 
+  faRightFromBracket,
+
 } from '@fortawesome/free-solid-svg-icons'
 
 const navSections = [
@@ -79,7 +82,7 @@ function getInitials(name = '') {
     .toUpperCase() || 'U'
 }
 
-export default function Layout({ personaKey, setPersonaKey, persona }) {
+export default function Layout({ personaKey, setPersonaKey, persona, onLogout }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
@@ -88,6 +91,52 @@ export default function Layout({ personaKey, setPersonaKey, persona }) {
   const pageTitle = PAGE_TITLES[location.pathname] || 'Trainee Portal'
   const personaName = persona?.name || 'Trainee'
   const initials = getInitials(personaName)
+
+  
+const [profileOpen, setProfileOpen] = useState(false)
+const profileRef = useRef(null)
+
+useEffect(() => {
+  if (!profileOpen) return
+
+  const handleClickOutside = (event) => {
+    if (
+      profileRef.current &&
+      !profileRef.current.contains(event.target)
+    ) {
+      setProfileOpen(false)
+    }
+  }
+
+  const handleEscape = (event) => {
+    if (event.key === 'Escape') {
+      setProfileOpen(false)
+    }
+  }
+
+  document.addEventListener('pointerdown', handleClickOutside)
+  document.addEventListener('keydown', handleEscape)
+
+  return () => {
+    document.removeEventListener('pointerdown', handleClickOutside)
+    document.removeEventListener('keydown', handleEscape)
+  }
+}, [profileOpen])
+
+useEffect(() => {
+  setProfileOpen(false)
+}, [location.pathname])
+
+const handleProfileClick = () => {
+  setProfileOpen(false)
+  navigate('/profile')
+}
+
+const handleLogout = () => {
+  setProfileOpen(false)
+  onLogout?.()
+}
+
 
   useEffect(() => {
     closeMobile()
@@ -211,21 +260,64 @@ export default function Layout({ personaKey, setPersonaKey, persona }) {
               <FontAwesomeIcon icon={faBell} />
             </button>
 
-            <button
-              type="button"
-              className="layout-profile-button"
-              onClick={() => navigate('/profile')}
-              title="My Profile"
-              aria-label="My Profile"
-            >
-              <span className="layout-profile-avatar">{initials}</span>
-              <span className="layout-profile-copy">
-                <strong>{personaName}</strong>
-                <small>
-                  {personaKey === 'protege' ? 'PROTÉGÉ' : 'Industrial'}
-                </small>
-              </span>
-            </button>
+            
+<div className="layout-profile-wrapper" ref={profileRef}>
+  <button
+    type="button"
+    className="layout-profile-button"
+    onClick={() => setProfileOpen(prev => !prev)}
+    title="Account"
+    aria-label="Account menu"
+    aria-expanded={profileOpen}
+    aria-controls="layout-profile-dropdown"
+  >
+    <span className="layout-profile-avatar">
+      {initials}
+    </span>
+
+    <span className="layout-profile-copy">
+      <strong>{personaName}</strong>
+      <small>
+        {personaKey === 'protege' ? 'PROTÉGÉ' : 'Industrial'}
+      </small>
+    </span>
+
+    <FontAwesomeIcon
+      icon={faChevronDown}
+      className={`layout-profile-chevron ${
+        profileOpen ? 'is-open' : ''
+      }`}
+    />
+  </button>
+
+  {profileOpen && (
+    <div
+      id="layout-profile-dropdown"
+      className="layout-profile-dropdown"
+    >
+      <button
+        type="button"
+        className="layout-profile-dropdown-item"
+        onClick={handleProfileClick}
+      >
+        <FontAwesomeIcon icon={faUser} />
+        <span>My Profile</span>
+      </button>
+
+      <div className="layout-profile-dropdown-divider" />
+
+      <button
+        type="button"
+        className="layout-profile-dropdown-item is-danger"
+        onClick={handleLogout}
+      >
+        <FontAwesomeIcon icon={faRightFromBracket} />
+        <span>Log Out</span>
+      </button>
+    </div>
+  )}
+</div>
+
           </div>
         </header>
 
