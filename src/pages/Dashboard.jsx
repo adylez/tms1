@@ -81,10 +81,6 @@ export default function Dashboard({ persona }) {
         <div>
           
 
-          <h1>
-            {greeting}, {persona.name.split(' ')[0]}
-          </h1>
-
           <p className="muted">
             {today}
           </p>

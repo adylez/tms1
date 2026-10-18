@@ -55,7 +55,7 @@ const navSections = [
     label: 'Others',
     items: [
       { to: '/documents', icon: faFileLines, label: 'Documents' },
-     { to: '/activity', icon: faClockRotateLeft, label: 'My Activity' },
+     
     ],
   },
 ]
@@ -74,7 +74,7 @@ const PAGE_TITLES = {
   '/offboarding': 'Offboarding',
   '/documents': 'Documents',
   '/notifications': 'Notifications',
-    '/activity': 'My Activity',
+   
 }
 
 function getInitials(name = '') {
